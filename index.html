@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonbow VSL Handbook — 10 Scripts for Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE4;
+  --cream-deep: #EDE5D4;
+  --paper: #FBF7EE;
+  --ink: #1F2A24;
+  --ink-soft: #4A5752;
+  --sage: #7C8F7E;
+  --sage-deep: #4F6552;
+  --sage-pale: #DCE3D7;
+  --chrysanthemum: #E8C547;
+  --chrysanthemum-soft: #F5E6A3;
+  --terracotta: #C77A5C;
+  --rust: #A65A3F;
+  --line: rgba(31, 42, 36, 0.12);
+  --line-strong: rgba(31, 42, 36, 0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.masthead {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 4rem 5vw 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.masthead::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--chrysanthemum-soft) 0%, transparent 60%);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.masthead-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brandmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  margin-bottom: 1.5rem;
+}
+
+.masthead h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  max-width: 900px;
+}
+
+.masthead h1 em {
+  font-style: italic;
+  color: var(--rust);
+}
+
+.masthead-subtitle {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 700px;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.masthead-meta {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.meta-item {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.meta-item strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+/* TABLE OF CONTENTS */
+.toc {
+  background: var(--cream);
+  padding: 4rem 5vw;
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-bottom: 2.5rem;
+  color: var(--ink);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.toc-card {
+  background: var(--paper);
+  padding: 1.75rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.toc-card:hover {
+  background: var(--cream-deep);
+}
+
+.toc-card .letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--rust);
+  line-height: 1;
+}
+
+.toc-card .name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-top: 0.25rem;
+}
+
+.toc-card .duration {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 0.5rem;
+}
+
+.toc-card .angle {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  margin-top: 0.5rem;
+}
+
+/* COMPARISON TABLE */
+.comparison {
+  padding: 4rem 5vw;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.comparison-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 700px;
+}
+
+.comparison-table thead th {
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  padding: 1rem 0.75rem;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+.comparison-table tbody td {
+  padding: 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.comparison-table tbody td:first-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.comparison-table tbody tr:hover {
+  background: var(--cream);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  background: var(--sage-pale);
+  color: var(--sage-deep);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.tag-yellow {
+  background: var(--chrysanthemum-soft);
+  color: #6B5208;
+}
+
+.tag-rust {
+  background: rgba(199, 122, 92, 0.15);
+  color: var(--rust);
+}
+
+/* GUIDE INSTRUCTIONS */
+.guide {
+  padding: 4rem 5vw;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.guide-block {
+  background: var(--paper);
+  padding: 1.75rem;
+  border-left: 3px solid var(--sage);
+}
+
+.guide-block h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.guide-block p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* VARIANT SECTIONS */
+.variant {
+  padding: 5rem 5vw 4rem;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.variant:nth-child(even) {
+  background: var(--paper);
+}
+
+.variant-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.variant-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.variant-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(4rem, 10vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--rust);
+  letter-spacing: -0.02em;
+}
+
+.variant-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.variant-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.variant-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  max-width: 600px;
+}
+
+/* VARIANT META BOX */
+.variant-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0;
+  margin-bottom: 3rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.variant:nth-child(even) .variant-info {
+  background: var(--cream);
+}
+
+.info-cell {
+  padding: 1.25rem 1.5rem;
+  border-right: 1px solid var(--line);
+}
+
+.info-cell:last-child {
+  border-right: none;
+}
+
+.info-cell .label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  margin-bottom: 0.5rem;
+}
+
+.info-cell .value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* SUBSECTIONS */
+.subsection {
+  margin-bottom: 3rem;
+}
+
+.subsection-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.subsection-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* SCRIPT BLOCKS */
+.script {
+  background: var(--paper);
+  padding: 0;
+  border: 1px solid var(--line);
+}
+
+.variant:nth-child(even) .script {
+  background: var(--cream);
+}
+
+.script-line {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.script-line:last-child {
+  border-bottom: none;
+}
+
+.timestamp {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--sage-deep);
+  padding-top: 0.2rem;
+  white-space: nowrap;
+}
+
+.script-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* VISUAL DIRECTION BLOCKS */
+.visual-block {
+  background: var(--paper);
+  border-left: 3px solid var(--chrysanthemum);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.variant:nth-child(even) .visual-block {
+  background: var(--cream);
+}
+
+.visual-block .vb-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--rust);
+  margin-bottom: 0.5rem;
+}
+
+.visual-block .vb-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.visual-block .vb-body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* DO / DONT */
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.do-dont-col {
+  background: var(--paper);
+  padding: 1.75rem;
+  border-top: 3px solid var(--sage);
+}
+
+.variant:nth-child(even) .do-dont-col {
+  background: var(--cream);
+}
+
+.do-dont-col.dont {
+  border-top-color: var(--rust);
+}
+
+.do-dont-col h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.do-dont-col.do h5 {
+  color: var(--sage-deep);
+}
+
+.do-dont-col.dont h5 {
+  color: var(--rust);
+}
+
+.do-dont-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.do-dont-col li {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  position: relative;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ink);
+  border-bottom: 1px dashed var(--line);
+}
+
+.do-dont-col li:last-child {
+  border-bottom: none;
+}
+
+.do-dont-col.do li::before {
+  content: "+";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  color: var(--sage-deep);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.do-dont-col.dont li::before {
+  content: "−";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  color: var(--rust);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* VERIFY BOX */
+.verify {
+  background: rgba(232, 197, 71, 0.08);
+  border: 1px solid rgba(232, 197, 71, 0.4);
+  padding: 1.75rem 2rem;
+  margin-top: 2rem;
+}
+
+.verify h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #6B5208;
+  margin-bottom: 1rem;
+}
+
+.verify ul {
+  list-style: none;
+  padding: 0;
+}
+
+.verify li {
+  padding: 0.5rem 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  border-bottom: 1px dashed rgba(232, 197, 71, 0.3);
+}
+
+.verify li:last-child {
+  border-bottom: none;
+}
+
+.verify li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* PRODUCTION NOTES PANEL */
+.notes-panel {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.notes-panel h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--chrysanthemum);
+}
+
+.notes-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.notes-panel li {
+  padding: 0.6rem 0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(245, 239, 228, 0.15);
+}
+
+.notes-panel li:last-child {
+  border-bottom: none;
+}
+
+.notes-panel li strong {
+  color: var(--chrysanthemum-soft);
+  font-weight: 600;
+}
+
+/* FOOTER */
+.footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 4rem 5vw 3rem;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: var(--chrysanthemum-soft);
+}
+
+.footer-meta {
+  font-size: 0.85rem;
+  color: rgba(245, 239, 228, 0.6);
+  letter-spacing: 0.05em;
+  margin-top: 2rem;
+}
+
+/* BACK TO TOP */
+.back-top {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  background: transparent;
+  border: 1px solid var(--sage);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.back-top:hover {
+  background: var(--sage);
+  color: var(--paper);
+}
+
+/* PRINT */
+@media print {
+  .toc, .back-top { display: none; }
+  .variant { page-break-before: always; padding: 2rem; }
+  body { background: white; font-size: 11pt; }
+}
+
+@media (max-width: 768px) {
+  .variant-header { grid-template-columns: 1fr; gap: 1rem; }
+  .script-line { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.25rem; }
+  .timestamp { font-size: 0.7rem; }
+  .do-dont { grid-template-columns: 1fr; }
+  .masthead-meta { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brandmark">Moonbow · VSL Production Handbook</div>
+    <h1>Ten <em>distinct</em> angles. One product. Built for editors who don't have time to guess.</h1>
+    <p class="masthead-subtitle">Ten ready-to-shoot VSL scripts for the Complete Calm Trio. Each runs 95 to 115 seconds, vertical 9:16, education-first, no price mentioned in-video. Designed for cold US Meta Feed traffic.</p>
+
+    <div class="masthead-meta">
+      <div class="meta-item">Product<strong>Complete Calm Trio</strong></div>
+      <div class="meta-item">Placement<strong>Meta Feed · Cold US</strong></div>
+      <div class="meta-item">Format<strong>9:16 vertical</strong></div>
+      <div class="meta-item">Length range<strong>95 – 115 seconds</strong></div>
+      <div class="meta-item">Scripts<strong>10 variants</strong></div>
+    </div>
+  </div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<section class="toc">
+  <div class="toc-inner">
+    <div class="section-label">Contents</div>
+    <h2 class="section-title">Ten angles, ten voices, ten emotional levers.</h2>
+
+    <div class="toc-grid">
+      <a href="#variant-a" class="toc-card">
+        <span class="letter">A</span>
+        <span class="name">Skin Science</span>
+        <span class="duration">105s · Knowledgeable explainer</span>
+        <span class="angle">Reactive skin is an immune-barrier problem, not sensitivity.</span>
+      </a>
+      <a href="#variant-b" class="toc-card">
+        <span class="letter">B</span>
+        <span class="name">Industry Insider</span>
+        <span class="duration">110s · Whistleblower voice</span>
+        <span class="angle">The cycle of stronger products is the business model.</span>
+      </a>
+      <a href="#variant-c" class="toc-card">
+        <span class="letter">C</span>
+        <span class="name">Customer Frustration</span>
+        <span class="duration">105s · Vulnerable friend</span>
+        <span class="angle">The mistake people make when their skin gets reactive.</span>
+      </a>
+      <a href="#variant-d" class="toc-card">
+        <span class="letter">D</span>
+        <span class="name">Ancient Ritual</span>
+        <span class="duration">108s · Calm narrator</span>
+        <span class="angle">A two-thousand-year-old answer modern skincare forgot.</span>
+      </a>
+      <a href="#variant-e" class="toc-card">
+        <span class="letter">E</span>
+        <span class="name">Side-by-Side Math</span>
+        <span class="duration">100s · Practical skeptic</span>
+        <span class="angle">The real cost of a typical sensitive-skin routine, compared.</span>
+      </a>
+      <a href="#variant-f" class="toc-card">
+        <span class="letter">F</span>
+        <span class="name">Thirty-Day Journey</span>
+        <span class="duration">110s · Documented retrospective</span>
+        <span class="angle">A month of documented change, told after the fact.</span>
+      </a>
+      <a href="#variant-g" class="toc-card">
+        <span class="letter">G</span>
+        <span class="name">Myth-Busting</span>
+        <span class="duration">95s · Fast-paced explainer</span>
+        <span class="angle">Three things you've been told about sensitive skin that aren't true.</span>
+      </a>
+      <a href="#variant-h" class="toc-card">
+        <span class="letter">H</span>
+        <span class="name">Dermatology Gap</span>
+        <span class="duration">108s · Patient advocate</span>
+        <span class="angle">What dermatologists treat well, and what they miss.</span>
+      </a>
+      <a href="#variant-i" class="toc-card">
+        <span class="letter">I</span>
+        <span class="name">Ingredient Deep-Dive</span>
+        <span class="duration">112s · Science-curious</span>
+        <span class="angle">Why chrysanthemum is being studied seriously by modern science.</span>
+      </a>
+      <a href="#variant-j" class="toc-card">
+        <span class="letter">J</span>
+        <span class="name">Lifestyle Pairing</span>
+        <span class="duration">105s · Holistic, gentle</span>
+        <span class="angle">Reactive skin starts in the body, not on the face.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="comparison">
+  <div class="comparison-inner">
+    <div class="section-label">At a Glance</div>
+    <h2 class="section-title">Pick by what you have, not what's perfect.</h2>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Voice / Speaker</th>
+          <th>Format</th>
+          <th>Production Cost</th>
+          <th>Strongest Line</th>
+          <th>Risk to Verify</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A · Skin Science</td>
+          <td>Knowledgeable creator</td>
+          <td><span class="tag">On-cam or VO</span></td>
+          <td><span class="tag">Medium</span></td>
+          <td>"It gives you back your face."</td>
+          <td>Industry callout language</td>
+        </tr>
+        <tr>
+          <td>B · Industry Insider</td>
+          <td>Whistleblower</td>
+          <td><span class="tag tag-yellow">UGC or real creator</span></td>
+          <td><span class="tag">Medium</span></td>
+          <td>"The cycle is the business model."</td>
+          <td>"10 years in skincare" claim</td>
+        </tr>
+        <tr>
+          <td>C · Customer Frustration</td>
+          <td>Vulnerable friend</td>
+          <td><span class="tag tag-yellow">UGC, face required</span></td>
+          <td><span class="tag">Low</span></td>
+          <td>"Yelling at someone who's already crying."</td>
+          <td>Dollar amount and dermatologist claim</td>
+        </tr>
+        <tr>
+          <td>D · Ancient Ritual</td>
+          <td>Calm narrator</td>
+          <td><span class="tag tag-rust">VO only, no face</span></td>
+          <td><span class="tag tag-rust">High</span></td>
+          <td>"Two ingredient traditions, one routine."</td>
+          <td>Footage quality dependency</td>
+        </tr>
+        <tr>
+          <td>E · Side-by-Side Math</td>
+          <td>Practical skeptic</td>
+          <td><span class="tag">On-cam or VO</span></td>
+          <td><span class="tag">Medium</span></td>
+          <td>"You're not paying for skincare. You're paying for the cycle."</td>
+          <td>Dollar comparisons must be honest</td>
+        </tr>
+        <tr>
+          <td>F · Thirty-Day Journey</td>
+          <td>Retrospective narrator</td>
+          <td><span class="tag">Daily footage + VO</span></td>
+          <td><span class="tag tag-rust">High</span></td>
+          <td>"Day thirty I almost didn't recognize my face."</td>
+          <td>Requires real or AI-generated daily footage</td>
+        </tr>
+        <tr>
+          <td>G · Myth-Busting</td>
+          <td>Fast-paced explainer</td>
+          <td><span class="tag">On-cam or VO</span></td>
+          <td><span class="tag">Low</span></td>
+          <td>"Three things you've been told that aren't true."</td>
+          <td>Each myth must be defensible</td>
+        </tr>
+        <tr>
+          <td>H · Dermatology Gap</td>
+          <td>Patient advocate</td>
+          <td><span class="tag">On-cam preferred</span></td>
+          <td><span class="tag">Medium</span></td>
+          <td>"Dermatologists are brilliant. Reactive skin isn't where they win."</td>
+          <td>Most likely to be flagged by Meta</td>
+        </tr>
+        <tr>
+          <td>I · Ingredient Deep-Dive</td>
+          <td>Science-curious</td>
+          <td><span class="tag">VO with graphics</span></td>
+          <td><span class="tag">Medium</span></td>
+          <td>"Modern science is just now catching up."</td>
+          <td>Avoid overstating clinical claims</td>
+        </tr>
+        <tr>
+          <td>J · Lifestyle Pairing</td>
+          <td>Holistic, gentle</td>
+          <td><span class="tag">VO or on-cam</span></td>
+          <td><span class="tag">Medium</span></td>
+          <td>"Skincare alone was never going to fix it."</td>
+          <td>Don't drift into wellness claims</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HOW TO USE THIS HANDBOOK -->
+<section class="guide">
+  <div class="guide-inner">
+    <div class="section-label">How to use this handbook</div>
+    <h2 class="section-title">For the editor reading this on shoot day.</h2>
+
+    <div class="guide-grid">
+      <div class="guide-block">
+        <h4>Pick by inventory, not preference</h4>
+        <p>Choose the variant that fits the footage and presenters you actually have. C is the cheapest to produce. D needs cinematography. F needs a real or simulated 30-day record. Use the comparison table above as your filter.</p>
+      </div>
+      <div class="guide-block">
+        <h4>Always 9:16 vertical</h4>
+        <p>Frame for vertical at capture. Don't shoot landscape and crop. The text overlays, presenter framing, and B-roll composition all assume mobile-first viewing.</p>
+      </div>
+      <div class="guide-block">
+        <h4>Captions burned in, no exception</h4>
+        <p>Roughly six in ten Meta Feed plays start muted. Burn captions on every variant. Clean sans-serif, bottom third, never over the speaker's mouth or eyes.</p>
+      </div>
+      <div class="guide-block">
+        <h4>The first second is everything</h4>
+        <p>No logos, no music sting, no "hey." Voice first. The single most common reason a VSL fails is a slow first second. Front-load the strongest take.</p>
+      </div>
+      <div class="guide-block">
+        <h4>Pacing follows script energy</h4>
+        <p>Each variant has its own rhythm specified. Tighter cuts in the agitation sections. Slower cuts in the TCM and result sections. Match the editing to the writing.</p>
+      </div>
+      <div class="guide-block">
+        <h4>One sale, one VSL</h4>
+        <p>No price in any video. All ten end with a soft CTA to the landing page. Price, free shipping, and guarantee live on the landing page where the visual context supports them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== VARIANT A ====== -->
+<section class="variant" id="variant-a">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">A</div>
+      <div>
+        <h2 class="variant-title">Skin Science</h2>
+        <div class="variant-meta">
+          <span class="tag">~105 seconds</span>
+          <span class="tag tag-yellow">Education first</span>
+          <span class="tag">Visual proof</span>
+        </div>
+        <p class="variant-tagline">What you call sensitive skin probably isn't sensitive at all. The script teaches the actual mechanism, then names the product as the inevitable answer.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Knowledgeable explainer</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">On-camera or voiceover</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling smarter</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Visual only</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 6s</div><div class="script-text">What you call sensitive skin probably isn't sensitive at all. And most of the products meant to fix it have been quietly making it worse.</div></div>
+        <div class="script-line"><div class="timestamp">6 — 19s</div><div class="script-text">Here's what's actually going on. Your barrier has microscopic gaps in it. Pollution, hard water, the wrong cleanser, all of it slips through and your immune system reads it as an attack. That's where the redness comes from. The breakouts. The burning when you wash your face. It's not sensitivity. It's an immune response your body keeps having because it doesn't know what else to do.</div></div>
+        <div class="script-line"><div class="timestamp">19 — 31s</div><div class="script-text">Now think about what you've been putting on your face every night. More actives. More retinol. The gentler version of the same acid that didn't work last time. You've been attacking your skin while it was already screaming for help.</div></div>
+        <div class="script-line"><div class="timestamp">31 — 39s</div><div class="script-text">The skincare industry knows all this. They know exactly why nothing's working for you. And they keep selling you the same gas because the answer they don't want you to know costs them everything.</div></div>
+        <div class="script-line"><div class="timestamp">39 — 57s</div><div class="script-text">Because the answer's been around for two thousand years. There's a flower called wild chrysanthemum. People have been using it on inflamed skin for longer than most countries have existed. In modern China you can still walk into a pharmacy and buy it dried, in paper bags. It's not folk medicine over there. It's just medicine. And it does one thing very well. It calms inflammation at the source instead of fighting your skin from the outside.</div></div>
+        <div class="script-line"><div class="timestamp">57 — 75s</div><div class="script-text">A brand called Moonbow built three products around that flower. Cleanser, serum, moisturizer. Wild chrysanthemum, paired with niacinamide and the kind of barrier rebuilders most dermatologists already recommend. The Eastern ingredient that ends the inflammation. The Western ones that rebuild what got broken.</div></div>
+        <div class="script-line"><div class="timestamp">75 — 93s</div><div class="script-text">Two weeks in, you wash your face and it doesn't burn anymore. Three weeks in, you stop reaching for foundation to cover what's been there for years. A month in, you catch yourself in the mirror and you don't flinch. That's what calming inflammation actually does. It gives you back your face.</div></div>
+        <div class="script-line"><div class="timestamp">93 — 105s</div><div class="script-text">The three together is what they call the Complete Calm Trio. Because the calm is the whole point. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 6s · HOOK</div>
+        <div class="vb-title">The accusation lands</div>
+        <div class="vb-body">Tight on speaker's face if on-camera. If voiceover, open on a close-up of red, irritated skin or a cluttered skincare shelf. The viewer needs to feel the question land in the first second. No brand assets, no logos, no music sting.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">6 — 19s · THE SCIENCE</div>
+        <div class="vb-title">Make biology visible</div>
+        <div class="vb-body">Switch to explanatory visuals when "barrier" is mentioned. A simple animation of the skin barrier with the microscopic gaps would land hard. If budget doesn't allow animation, a stock macro of skin texture works. When the script lists "pollution, hard water, the wrong cleanser," show three quick cuts of each. "Burning when you wash" should hit over slow-motion water on irritated skin.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">19 — 31s · THE MISTAKE</div>
+        <div class="vb-title">Anger beat, visual escalation</div>
+        <div class="vb-body">Quick cuts of skincare products being grabbed, opened, applied. A bathroom counter cluttered with bottles. The progression of "more actives, more retinol, gentler version" should accelerate visually, ending on a frustrated viewer in the mirror.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">31 — 39s · THE INDUSTRY</div>
+        <div class="vb-title">Pull back to scale</div>
+        <div class="vb-body">Drugstore skincare aisles, glossy ads, corporate sterility. The "same gas" line should recall the earlier "gas on a fire" moment, maybe a quick flame flash or slow-motion product pour. "Costs them everything" should hold on a long shelf of products to signal the scale being protected.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">39 — 57s · THE FLOWER</div>
+        <div class="vb-title">Aesthetic register changes</div>
+        <div class="vb-body">Slow down. Start with macro chrysanthemum, then transition clearly to modern visuals when the script says "in modern China." Show dried chrysanthemum in actual paper bags, shelves of herbs in a present-day Chinese pharmacy, hands buying it routinely. "It's not folk medicine over there. It's just medicine" should land over an ordinary pharmacy interaction. Modern, not mystical.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">57 — 75s · THE PRODUCTS</div>
+        <div class="vb-title">Clean product reveal</div>
+        <div class="vb-body">Clean shots of all three Moonbow items. Hands holding them. Texture shots of the formulas. Show each product the moment its category is named. "Most dermatologists already recommend" should land over ingredient close-ups with names visible on screen.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">75 — 93s · THE RESULT</div>
+        <div class="vb-title">Emotional peak</div>
+        <div class="vb-body">Real before-and-afters from the customer photos on the product page. Maddie, Mariah, Angelica. One per beat. "Wash your face and it doesn't burn" on the redness-gone photo. "Reach for foundation" on a hand pushing makeup aside. "Catch yourself in the mirror" on a real moment of a woman looking at herself. "It gives you back your face" should land over stillness. Hold the shot.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">93 — 105s · CLOSE</div>
+        <div class="vb-title">Product hero, restrained CTA</div>
+        <div class="vb-body">Three Moonbow bottles together, well-lit, clean background. Branded but not loud. "Tap below to see it" appears as on-screen text the moment it's spoken. CTA button or arrow indicator visible.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Keep cuts tight (2 to 3 seconds) for the first 31 seconds, then slow dramatically for the TCM section</li>
+            <li>Source authentic modern Chinese pharmacy footage before producing</li>
+            <li>Hold the "gives you back your face" line over stillness, no cut</li>
+            <li>Use the actual customer before-and-afters from the brand's product page</li>
+            <li>Burn captions in a clean sans-serif, bottom third</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Open with logo, music sting, or "hey." Voice goes first</li>
+            <li>Speed through the TCM section to keep "ad pacing." The slowdown is the brand</li>
+            <li>Use staged or stocky before-and-afters. The real customer photos work harder</li>
+            <li>Add upbeat marketing music. If music is used, atmospheric only</li>
+            <li>Center text overlays. Bottom-third placement only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>Industry callout at 31 to 39s.</strong> If Meta flags it, swap to "Most skincare keeps selling you stronger products. The system is broken." Same idea, no industry-as-villain framing.</li>
+        <li><strong>"Most dermatologists already recommend."</strong> Niacinamide and ceramide science is documented, so this is defensible. Backup phrasing if needed: "the kind of barrier-supporting ingredients dermatologists actually use."</li>
+        <li><strong>Modern China pharmacy footage.</strong> The single biggest visual dependency. Source authentic footage or commission a quick handheld phone shoot. Stock will look stereotyped.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-a" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT B ====== -->
+<section class="variant" id="variant-b">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">B</div>
+      <div>
+        <h2 class="variant-title">Industry Insider</h2>
+        <div class="variant-meta">
+          <span class="tag">~110 seconds</span>
+          <span class="tag tag-yellow">Whistleblower</span>
+          <span class="tag tag-rust">Verify claim</span>
+        </div>
+        <p class="variant-tagline">Someone who's worked inside skincare tells you what the brands don't say out loud. The cycle of products that work briefly then fail is the business model.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Skincare insider, conspiratorial</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">AI UGC or real creator</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling trusted with a secret</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Insider authority + visuals</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 7s</div><div class="script-text">I worked in skincare for ten years and I'm gonna tell you what I learned that the brands don't want me saying out loud.</div></div>
+        <div class="script-line"><div class="timestamp">7 — 22s</div><div class="script-text">Most of the products marketed to sensitive skin are designed for short-term relief, not actual healing. They work for two weeks. They make you feel like you found the answer. Then your skin flares up again, you go buy something stronger, and the cycle starts over. The cycle is the business model. It's not a bug. It's the whole point.</div></div>
+        <div class="script-line"><div class="timestamp">22 — 38s</div><div class="script-text">Here's what's actually wrong with reactive skin. Your barrier is broken. There are microscopic gaps in it that let everything through. Pollution, water minerals, the wrong surfactants. Your immune system reads all of it as a threat and fires back with inflammation. That's the redness. The breakouts. The burning. None of it stops until the barrier is rebuilt and the inflammation is calmed.</div></div>
+        <div class="script-line"><div class="timestamp">38 — 52s</div><div class="script-text">Almost nothing on the mainstream shelf actually does both. They calm the surface for a few hours. They might exfoliate the dead stuff off. They don't rebuild what's broken. So you get cleaner-looking skin for a week and the same problem the week after.</div></div>
+        <div class="script-line"><div class="timestamp">52 — 68s</div><div class="script-text">The ingredient that does the rebuilding part has been around for two thousand years. It's a Chinese flower called wild chrysanthemum. In Chinese pharmacies it's stocked next to the aspirin. People use it for inflamed skin the way Americans use ibuprofen for a headache. Routine. Common. It actually works on the underlying problem.</div></div>
+        <div class="script-line"><div class="timestamp">68 — 86s</div><div class="script-text">A brand called Moonbow built three products around it. Wild chrysanthemum for the inflammation, niacinamide and ceramide builders for the barrier rebuild. Cleanser, serum, moisturizer. That's the entire routine. No layering five products. No prescription anything. Just the two jobs that actually need doing.</div></div>
+        <div class="script-line"><div class="timestamp">86 — 98s</div><div class="script-text">Two weeks in, your skin stops reacting. A month in, the redness that's been there for years just isn't anymore. Because you finally treated both things at once instead of chasing the symptom.</div></div>
+        <div class="script-line"><div class="timestamp">98 — 110s</div><div class="script-text">The three together is what they call the Complete Calm Trio. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 7s · HOOK</div>
+        <div class="vb-title">Off-the-record register</div>
+        <div class="vb-body">Tight on speaker, dimmed lighting, slightly off-center framing. If voiceover, open on a beauty industry setting (lab coats, glossy product photography, conference banners), then cut to plain on-screen text. Avoid bright, brand-friendly lighting. This script lives in a different visual register than typical beauty ads.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">7 — 22s · THE CYCLE</div>
+        <div class="vb-title">Show the trap visually</div>
+        <div class="vb-body">Quick cuts showing the cycle: a woman happily applying a new product, the same woman a few weeks later with a flare-up, returning to a store to buy something stronger. Loop this visually. "The cycle is the business model" lands over a shot of an endless shelf of products. Text overlay: "The cycle is the business model."</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">22 — 38s · THE SCIENCE</div>
+        <div class="vb-title">Clinical, serious, no glamour</div>
+        <div class="vb-body">Animated skin barrier with the microscopic gaps. If animation isn't possible, clean diagram-style overlays on stock skin macro. "Redness, breakouts, burning" should hit over real irritated skin footage, no model glamour. Don't pretty this section up.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">38 — 52s · WHAT'S MISSING</div>
+        <div class="vb-title">Mark products as inadequate</div>
+        <div class="vb-body">Row of "sensitive skin" labeled products with slow fade or strike-through visual effect. "They don't rebuild what's broken" lands over a product being closed and set down with finality. Visual cue: this is what doesn't work.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">52 — 68s · THE FLOWER</div>
+        <div class="vb-title">Side-by-side with mainstream medicine</div>
+        <div class="vb-body">Macro chrysanthemum, then explicitly transition to modern Chinese pharmacy. "Next to the aspirin" lands over a literal shot of dried herbs next to mainstream over-the-counter products. The visual proof is the side-by-side. "This isn't woo, it's just medicine."</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">68 — 86s · THE PRODUCTS</div>
+        <div class="vb-title">Simplicity payoff</div>
+        <div class="vb-body">"No layering five products, no prescription anything" should land over visual contrast: chaotic medicine cabinet shrinking down to just the three Moonbow items. This is where the simplicity payoff lands visually.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">86 — 98s · THE RESULT</div>
+        <div class="vb-title">Real customer proof</div>
+        <div class="vb-body">Real before-and-afters from the product page. Hold each shot longer than feels comfortable.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">98 — 110s · CLOSE</div>
+        <div class="vb-title">Restrained product hero</div>
+        <div class="vb-body">Three Moonbow bottles. Final line as on-screen text. CTA arrow or button visible.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Cast a speaker who can sound like a real insider, not a coached actor</li>
+            <li>Lower the lighting compared to typical beauty ad standards</li>
+            <li>Use silence (no music) for the first 38 seconds</li>
+            <li>Show the "cycle" visually through repetition, not just verbally</li>
+            <li>Source real Chinese pharmacy footage for the "next to the aspirin" beat</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Use a polished AI avatar that reads as glossy or model-like</li>
+            <li>Add upbeat music that contradicts the conspiratorial tone</li>
+            <li>Use the "I worked in skincare for ten years" line if the speaker hasn't</li>
+            <li>Name specific competitor brands. Stay in generalities</li>
+            <li>Speed through the science section. It needs to feel deliberate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>The "I worked in skincare for ten years" claim.</strong> Strictly speaking, this needs to be either true or disclaimed. Either find a creator with real industry experience, or soften to "What I've learned about the skincare industry will surprise you." This is the script's biggest legal/ethics consideration.</li>
+        <li><strong>"Designed for short-term relief, not actual healing."</strong> Generalized claim about competitors. Defensible because no brand is named, but Meta reviewers may flag. Backup: "Most products marketed to sensitive skin are designed to feel like they're working without addressing the underlying problem."</li>
+        <li><strong>The "next to the aspirin" comparison.</strong> Strongest credibility move in the script, but only if you have visuals to back it. Source real Chinese pharmacy shelf photos or shoot reference footage.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-b" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT C ====== -->
+<section class="variant" id="variant-c">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">C</div>
+      <div>
+        <h2 class="variant-title">Customer Frustration</h2>
+        <div class="variant-meta">
+          <span class="tag">~105 seconds</span>
+          <span class="tag tag-yellow">Vulnerable</span>
+          <span class="tag">Cheapest to produce</span>
+        </div>
+        <p class="variant-tagline">A friend who wasted eight hundred dollars chasing reactive skin tells you what she finally figured out. The mistake is trying harder.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Vulnerable, conversational</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">UGC, face required</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling seen</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Lived experience</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 7s</div><div class="script-text">I spent eight hundred dollars on skincare in two years and the only thing it did was make my skin worse.</div></div>
+        <div class="script-line"><div class="timestamp">7 — 20s</div><div class="script-text">If you have reactive skin you know the routine. Something flares up. You panic. You add another active. You watch tutorials at midnight trying to figure out what's wrong with you. You buy whatever the dermatologist on TikTok said worked for them. None of it works for more than a week before your face goes back to being angry.</div></div>
+        <div class="script-line"><div class="timestamp">20 — 35s</div><div class="script-text">I did this for two years straight. Salicylic acid first. Then azelaic. Then prescription retinol. Then a stronger prescription retinol. Three different dermatologists, all of them stacking new things on top of what wasn't working. My credit card statement was insane and my face still hurt to touch.</div></div>
+        <div class="script-line"><div class="timestamp">35 — 48s</div><div class="script-text">Then somebody told me something that I'd never heard from any of the dermatologists. If your skin is inflamed and you keep adding actives to it, you're not treating anything. You're attacking something that's already injured. It's like yelling at someone who's already crying.</div></div>
+        <div class="script-line"><div class="timestamp">48 — 64s</div><div class="script-text">So I did the opposite of everything I'd been doing. Stopped the actives. Cut my routine down to almost nothing. Started using ingredients that calm inflammation instead of triggering more. The first time I washed my face and it didn't burn, I almost cried.</div></div>
+        <div class="script-line"><div class="timestamp">64 — 84s</div><div class="script-text">What turned it around for me was this brand called Moonbow. They use a Chinese flower called wild chrysanthemum that's been calming inflamed skin for two thousand years. Paired with niacinamide and the kind of barrier rebuilders my dermatologists never actually prescribed me. Three products. Cleanser, serum, moisturizer. That's it. That's the whole routine.</div></div>
+        <div class="script-line"><div class="timestamp">84 — 98s</div><div class="script-text">Two weeks in my skin stopped reacting. A month in I left the house without makeup for the first time in years. I haven't gone back to anything else.</div></div>
+        <div class="script-line"><div class="timestamp">98 — 105s</div><div class="script-text">It's called the Complete Calm Trio. Tap below if you want to try what worked.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 7s · HOOK</div>
+        <div class="vb-title">Selfie-mode, real bedroom</div>
+        <div class="vb-body">Slightly cluttered background. Phone-style angle, slightly tilted. Text overlay flashes: "$800 wasted." Face has to be unmade-up or minimally made-up for credibility.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">7 — 20s · THE CYCLE</div>
+        <div class="vb-title">The viewer's own midnight panic</div>
+        <div class="vb-body">Quick cuts of the cycle. Late-night phone scrolling. Skincare tutorials on a screen. Bathroom counter with clutter. A face being serum'd in frustration. "Watch tutorials at midnight" lands over an actual phone screen showing skincare content.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">20 — 35s · THE ESCALATION</div>
+        <div class="vb-title">Show the receipts</div>
+        <div class="vb-body">Show the receipt progression visually. Salicylic acid bottle, then azelaic, then prescription pad, then stronger prescription. A pile of products. Optionally a phone screen showing a credit card statement scrolling through skincare purchases (real numbers blurred). "My face still hurt to touch" lands over close-up of hand gently touching an irritated cheek.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">35 — 48s · THE REALIZATION</div>
+        <div class="vb-title">Stillness, the script pivots</div>
+        <div class="vb-body">Speaker becomes still. Less movement, more direct to camera. The "yelling at someone who's already crying" line is the script's most quotable line. Treat it that way visually. Hold on the speaker's face. Don't cut away.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">48 — 64s · THE SHIFT</div>
+        <div class="vb-title">Visual contrast, less is more</div>
+        <div class="vb-body">Empty bathroom counter (clutter cleared). Simple three-product lineup forming. Water running gently over hands. "I almost cried" lands over a moment of stillness, speaker's face in a mirror, calm.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">64 — 84s · THE PRODUCTS</div>
+        <div class="vb-title">Practical product reveal</div>
+        <div class="vb-body">Clean shots of the three Moonbow items. Speaker can be holding, applying, or product can be shot standalone. "The kind of barrier rebuilders my dermatologists never actually prescribed me" is a small accusation. Let it land with slight visual emphasis, maybe ingredient names graphic.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">84 — 98s · THE RESULT</div>
+        <div class="vb-title">Authentic, not glamorous</div>
+        <div class="vb-body">Real before-and-afters from the product page. "Left the house without makeup for the first time in years" can also be reinforced with a speaker shot, unmade-up, simply walking out a door.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">98 — 105s · CLOSE</div>
+        <div class="vb-title">Speaker on camera one more time</div>
+        <div class="vb-body">Product hero. Speaker on camera for the final line. CTA on screen.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Keep the speaker on camera for the entire video</li>
+            <li>Shoot handheld, selfie-style, slightly imperfect</li>
+            <li>Hold the "yelling at someone who's already crying" line without a cut</li>
+            <li>Use lo-fi background music that sounds like TikTok-native</li>
+            <li>Cast a speaker who has actual reactive skin history if possible</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Shoot this with proper studio lighting and tripod stability</li>
+            <li>Cast a model-type face. Real-person energy is the entire script</li>
+            <li>Polish the captions with fancy animations. Casual is the register</li>
+            <li>Use voiceover. This script needs a face throughout</li>
+            <li>Direct the speaker to over-perform. Vulnerability quietly beats theatrics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>The $800 figure.</strong> If using a real customer, use her actual numbers. If using AI UGC or a creator who hasn't lived this, $800 is defensible as plausible composite, not a specific personal claim.</li>
+        <li><strong>"Three different dermatologists."</strong> Same rule. Real customer = real story. Composite = describing a common experience.</li>
+        <li><strong>"Yelling at someone who's already crying."</strong> The strongest single line across all ten scripts. Speaker must deliver it naturally. If they can't, rewrite to something they can say. Delivery is everything.</li>
+        <li><strong>"My dermatologists never actually prescribed me."</strong> Mild accusation. Defensible as personal experience. Backup if flagged: "the kind of barrier rebuilders nobody had thought to put me on."</li>
+      </ul>
+    </div>
+
+    <a href="#variant-c" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT D ====== -->
+<section class="variant" id="variant-d">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">D</div>
+      <div>
+        <h2 class="variant-title">Ancient Ritual</h2>
+        <div class="variant-meta">
+          <span class="tag">~108 seconds</span>
+          <span class="tag tag-yellow">Voiceover only</span>
+          <span class="tag tag-rust">High craft</span>
+        </div>
+        <p class="variant-tagline">Two thousand years ago there was already a working answer. Modern skincare went a different direction and forgot. A patient, atmospheric variant for design-aware audiences.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Calm narrator</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">VO only, no presenter</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling calm</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Visual atmosphere</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 9s</div><div class="script-text">Two thousand years ago in China, there was already a working answer to reactive skin. We just forgot it existed.</div></div>
+        <div class="script-line"><div class="timestamp">9 — 26s</div><div class="script-text">The answer is a flower called wild chrysanthemum. Pale yellow, small, common. It grew along roadsides and in fields. Court physicians prescribed it. Ordinary people brewed it as tea. Old apothecaries kept it in paper bags next to the rest of their dried medicine. It was used for what they called skin heat. The redness, the swelling, the breakouts that come from inflammation underneath.</div></div>
+        <div class="script-line"><div class="timestamp">26 — 42s</div><div class="script-text">Modern skincare went a different direction. Faster results. Stronger actives. More retinol, more acids, more peels. The idea was that if something wasn't working, you needed to push harder. Attack the surface. Wear down whatever was wrong.</div></div>
+        <div class="script-line"><div class="timestamp">42 — 56s</div><div class="script-text">What got lost is that reactive skin isn't a flaw to wear down. It's inflammation to calm. The breakouts, the redness, the burning. They're not stubbornness. They're an immune response. You can't beat them out of your skin. You can only quiet what's causing them.</div></div>
+        <div class="script-line"><div class="timestamp">56 — 73s</div><div class="script-text">That's what wild chrysanthemum does. It calms the inflammation cycle that keeps reactive skin reacting. In modern China you can still walk into a pharmacy and buy it. It sits on the shelf next to the over-the-counter medicine. Not as folklore. As something that simply works.</div></div>
+        <div class="script-line"><div class="timestamp">73 — 91s</div><div class="script-text">A brand called Moonbow built three products around it. Cleanser, serum, moisturizer. The Chinese flower for the inflammation. Modern barrier rebuilders, niacinamide, ceramide supporters, for what's broken underneath. Two ingredient traditions, one routine.</div></div>
+        <div class="script-line"><div class="timestamp">91 — 102s</div><div class="script-text">A few weeks in, your skin stops reacting. A few weeks after that, the redness you've had for years just isn't there anymore. Slowly. Quietly. The way old remedies have always worked.</div></div>
+        <div class="script-line"><div class="timestamp">102 — 108s</div><div class="script-text">They call it the Complete Calm Trio. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 9s · HOOK</div>
+        <div class="vb-title">Restraint signals difference</div>
+        <div class="vb-body">Open on a single wild chrysanthemum flower. Wide or macro. Text overlay: "Two thousand years." Hold. The visual restraint signals immediately this isn't a typical ad. The cognitive dissonance keeps the viewer watching.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">9 — 26s · THE FLOWER</div>
+        <div class="vb-title">Coffee-table book pace</div>
+        <div class="vb-body">Slow contemplative shots. Chrysanthemums in a field. A hand picking one. Dried flower in a paper bag. Tea steeping in a clay cup. Apothecary jars. Each shot breathes for 3 to 4 seconds.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">26 — 42s · MODERN DIRECTION</div>
+        <div class="vb-title">Sharp visual contrast</div>
+        <div class="vb-body">Bright, sterile, modern. Drugstore aisle. Glossy serum being applied. Quick cuts of stronger and stronger products. Opposite of the previous section in every way. The contrast IS the argument.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">42 — 56s · THE REFRAME</div>
+        <div class="vb-title">Skin as something to listen to</div>
+        <div class="vb-body">Slower pace, but stay in modern register. Real skin with redness. A face being touched gently. No products in this section, just skin itself. Visuals reinforce gentleness.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">56 — 73s · THE FLOWER'S ROLE</div>
+        <div class="vb-title">Modern proof of ancient ingredient</div>
+        <div class="vb-body">Return to slow aesthetic register. Wild chrysanthemum intercut with modern Chinese pharmacy shots. Herb in a paper bag on a shelf next to packaged medicine. "Not as folklore, as something that simply works" lands over the side-by-side visual.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">73 — 91s · THE PRODUCTS</div>
+        <div class="vb-title">Beautiful product photography</div>
+        <div class="vb-body">Slow product still-life shots. Three Moonbow items, well-lit. One slow ingredient texture moment per product. "Two ingredient traditions, one routine" lands over a visual of the three products together.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">91 — 102s · THE RESULT</div>
+        <div class="vb-title">Quiet, restrained</div>
+        <div class="vb-body">Different from A, B, C result sections. D's result should feel quiet. Just the before-and-afters. No music swell. "Slowly, quietly" should be matched by the visuals' refusal to push.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">102 — 108s · CLOSE</div>
+        <div class="vb-title">Subtle CTA</div>
+        <div class="vb-body">Single product hero. Three Moonbow bottles together. Final line as on-screen text. CTA subtle, not loud.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Use atmospheric music throughout, ambient or single sustained note</li>
+            <li>Cut every 4 to 6 seconds in contemplative sections</li>
+            <li>Commission small original footage or pull from the brand's highest-quality assets</li>
+            <li>Use a serif caption font if the brand has one</li>
+            <li>Let the "modern direction" section be the only visually sharp moment</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Put a presenter on camera. The narrator should not be visible</li>
+            <li>Speed up cuts to match typical Meta Feed conventions</li>
+            <li>Use generic stock footage. It will read as exoticized or stereotyped</li>
+            <li>Add a music swell to the result section. Restraint is the point</li>
+            <li>Animate captions with flashy effects. Refined typography only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>The visual quality dependency.</strong> Of all ten variants, D is the one where production values can make or break the script. If you can't source slow, beautiful, atmospheric footage, this variant won't work. Stock will look generic.</li>
+        <li><strong>"Two ingredient traditions, one routine."</strong> Strong line, but verify with founders that they're comfortable being positioned as a synthesis brand rather than TCM-primary. If they want TCM to remain primary, soften to "the Chinese flower as the foundation, with modern ingredients supporting it."</li>
+        <li><strong>"Old remedies have always worked."</strong> Broad claim. Most reviewers won't flag, but backup: "the way good remedies have always worked."</li>
+        <li><strong>Platform fit.</strong> This variant will likely underperform on Meta Feed compared to A, B, C. It will likely shine on TikTok or YouTube where slower content is rewarded. Worth knowing before judging the data.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-d" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT E ====== -->
+<section class="variant" id="variant-e">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">E</div>
+      <div>
+        <h2 class="variant-title">Side-by-Side Math</h2>
+        <div class="variant-meta">
+          <span class="tag">~100 seconds</span>
+          <span class="tag tag-yellow">Practical</span>
+          <span class="tag">Receipt-driven</span>
+        </div>
+        <p class="variant-tagline">Two columns on a piece of paper. A typical sensitive-skin routine and what it actually costs versus what Moonbow does for less. Skeptical, math-first, dollars-real.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Practical, skeptical</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">On-camera or VO with graphics</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling smart with money</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Math and visual comparison</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 6s</div><div class="script-text">Let me show you the actual math on what reactive skin is costing you. Two columns. You'll see what I mean.</div></div>
+        <div class="script-line"><div class="timestamp">6 — 22s</div><div class="script-text">If you have reactive skin, here's what a typical year of trying to fix it looks like. A gentle cleanser, around twenty-five dollars. A serum that promises to calm redness, fifty. A moisturizer marketed to sensitive skin, forty. A spot treatment for when it flares up anyway, twenty. A barrier mask, thirty. Add the dermatologist visit, the prescription you didn't end up using, the stuff you tried for two weeks and tossed.</div></div>
+        <div class="script-line"><div class="timestamp">22 — 32s</div><div class="script-text">A real year for someone with reactive skin runs five to eight hundred dollars. And after all that, your face still flares up. So next year you do it again with different brands.</div></div>
+        <div class="script-line"><div class="timestamp">32 — 40s</div><div class="script-text">You're not paying for skincare. You're paying for the cycle. The cycle never ends because nothing you bought actually fixed the underlying problem.</div></div>
+        <div class="script-line"><div class="timestamp">40 — 56s</div><div class="script-text">Here's the underlying problem. Reactive skin is inflammation plus a broken barrier. Most of what's on the shelf treats one or the other. Calms the surface temporarily, or exfoliates dead skin off. Doesn't actually rebuild what's broken or calm what's causing the inflammation.</div></div>
+        <div class="script-line"><div class="timestamp">56 — 74s</div><div class="script-text">A brand called Moonbow built three products that handle both jobs. A Chinese flower called wild chrysanthemum for the inflammation, the same way it's been used in Chinese medicine for two thousand years. Plus niacinamide and barrier rebuilders for the broken part underneath. Cleanser, serum, moisturizer. That's the entire routine.</div></div>
+        <div class="script-line"><div class="timestamp">74 — 90s</div><div class="script-text">Two weeks in, your skin stops reacting. A month in, the redness you've spent thousands trying to fix just isn't there anymore. Not because you found the right product. Because you finally treated both halves of the problem at the same time.</div></div>
+        <div class="script-line"><div class="timestamp">90 — 100s</div><div class="script-text">It's called the Complete Calm Trio. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 6s · HOOK</div>
+        <div class="vb-title">Receipt energy</div>
+        <div class="vb-body">Speaker on camera or VO over a piece of paper being drawn on with a marker. Two columns being labeled: "Typical" and "Moonbow." Hand-drawn, real-time. The lo-fi feel signals "this is honest math, not a polished ad."</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">6 — 22s · THE TYPICAL COLUMN</div>
+        <div class="vb-title">Build the receipt</div>
+        <div class="vb-body">As each product is named, write it in the left column with the dollar amount next to it. Use real handwriting if possible. The running total ticks up as the script continues. This is the visual centerpiece of the variant.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">22 — 32s · THE TOTAL</div>
+        <div class="vb-title">Land the number</div>
+        <div class="vb-body">Circle the total. "Five to eight hundred dollars." Hold on the number. Let it land. "And after all that, your face still flares up" should hit over a sigh or pause.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">32 — 40s · THE CYCLE</div>
+        <div class="vb-title">Strike-throughs and repetition</div>
+        <div class="vb-body">"You're not paying for skincare. You're paying for the cycle" lands over the receipt being crumpled, then a new identical one starting fresh. The cycle is the visual.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">40 — 56s · THE UNDERLYING PROBLEM</div>
+        <div class="vb-title">Diagram, not drama</div>
+        <div class="vb-body">Switch to a simple two-circle Venn diagram or labeled diagram. "Inflammation" on one side. "Broken barrier" on the other. Show that most products only treat one. Keep it lo-fi and hand-drawn to match the receipt aesthetic.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">56 — 74s · MOONBOW COLUMN</div>
+        <div class="vb-title">The right column fills in</div>
+        <div class="vb-body">Return to the receipt page. Right column gets filled in. Chrysanthemum, niacinamide, ceramide builders. Three products. The total in the right column should be visibly less than the left, but the script doesn't say the number, you let the visual do it.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">74 — 90s · THE RESULT</div>
+        <div class="vb-title">Real before-and-afters</div>
+        <div class="vb-body">Switch from the receipt to real customer photos. Maddie, Mariah, Angelica. Same approach as A, B, C, D. Hold each shot.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">90 — 100s · CLOSE</div>
+        <div class="vb-title">Receipt + product</div>
+        <div class="vb-body">Return briefly to the receipt page. The Moonbow column circled. Then product hero. CTA on screen.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Make the dollar amounts plausible and roughly accurate to typical pricing</li>
+            <li>Hand-draw the receipt in real time, on camera if possible</li>
+            <li>Let the total ($5–800) breathe before moving on</li>
+            <li>Use a lo-fi, almost-documentary aesthetic. Not polished beauty-ad style</li>
+            <li>Show the Moonbow column with a clearly smaller total without stating the number aloud</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Invent dollar amounts higher than reality. Skeptics will fact-check</li>
+            <li>Name specific competitor brands by name on the receipt. Stay generic</li>
+            <li>Speed past the math. The math IS the proof in this variant</li>
+            <li>State the Moonbow price aloud. The visual comparison does the work</li>
+            <li>Add upbeat music. The skeptical register needs minimal underscoring</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>Dollar amounts on the receipt.</strong> Each price should be roughly accurate for the category. Confirm before shooting. If a typical sensitive-skin serum is closer to $35 than $50, use $35. Honesty is the script's whole credibility.</li>
+        <li><strong>"Five to eight hundred dollars."</strong> Defensible range based on real consumer behavior, but be ready to back it up with category data if Meta flags.</li>
+        <li><strong>"You're not paying for skincare. You're paying for the cycle."</strong> Strong claim. Defensible because it's not specific to any one brand. Backup: "You're paying for short-term relief."</li>
+      </ul>
+    </div>
+
+    <a href="#variant-e" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT F ====== -->
+<section class="variant" id="variant-f">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">F</div>
+      <div>
+        <h2 class="variant-title">Thirty-Day Journey</h2>
+        <div class="variant-meta">
+          <span class="tag">~110 seconds</span>
+          <span class="tag tag-yellow">Documented transformation</span>
+          <span class="tag tag-rust">Needs daily footage</span>
+        </div>
+        <p class="variant-tagline">A retrospective. Day one, the speaker documented her skin. Day thirty, she almost didn't recognize her face. The whole video is the looking-back.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Reflective, narrating after the fact</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">VO over documented daily footage</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Witnessing change happen</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Time-stamped progression</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 8s</div><div class="script-text">Day one I took a photo of my face because I was sick of forgetting how bad it was. Day thirty I almost didn't recognize the woman in the mirror.</div></div>
+        <div class="script-line"><div class="timestamp">8 — 22s</div><div class="script-text">A month ago my skin was reacting to everything. Red patches that wouldn't fade. Breakouts on my cheeks that hurt to touch. The kind of inflammation that makes you wash your face and immediately want to apologize to it. I'd tried everything. Acids, retinols, gentle versions of acids and retinols, prescription stuff. Nothing held.</div></div>
+        <div class="script-line"><div class="timestamp">22 — 36s</div><div class="script-text">Somebody told me I'd been thinking about it wrong. Reactive skin isn't sensitivity. It's inflammation. And inflammation doesn't respond to more actives. It responds to the opposite. So I tried the opposite.</div></div>
+        <div class="script-line"><div class="timestamp">36 — 54s</div><div class="script-text">I switched to a brand called Moonbow. Three products. They use a Chinese flower called wild chrysanthemum that calms inflammation the way Chinese medicine has been using it for two thousand years. Plus niacinamide and barrier rebuilders. Cleanser, serum, moisturizer. That was the whole routine.</div></div>
+        <div class="script-line"><div class="timestamp">54 — 72s</div><div class="script-text">Day five was the first morning I washed my face and it didn't burn. Day ten the redness on my cheeks started going down. Not gone, but you could see where it had been pulling back. Day fifteen I forgot to look at my skin in the mirror, which sounds small, but if you have reactive skin you know it's not.</div></div>
+        <div class="script-line"><div class="timestamp">72 — 88s</div><div class="script-text">Day twenty-five I went to a wedding and didn't wear foundation. Day thirty I took the same photo I took on day one. The contrast is the reason I'm making this video.</div></div>
+        <div class="script-line"><div class="timestamp">88 — 100s</div><div class="script-text">I don't know if this will work for you the way it worked for me. But if you've tried everything else, you've probably already wasted more money than this would cost you to try.</div></div>
+        <div class="script-line"><div class="timestamp">100 — 110s</div><div class="script-text">It's called the Complete Calm Trio. Tap below.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 8s · HOOK</div>
+        <div class="vb-title">Day 1 photo, Day 30 photo</div>
+        <div class="vb-body">Open with the day-one photo onscreen. Text overlay: "Day 1." Hold briefly. Then transition to day-thirty photo. Text overlay: "Day 30." This is the script's promise visualized in 8 seconds.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">8 — 22s · THE STATE BEFORE</div>
+        <div class="vb-title">Real footage of irritated skin</div>
+        <div class="vb-body">Day-one selfie footage. Close-up of red patches, breakouts, the speaker's actual hand touching her cheek. Inventory shots of all the failed products in her bathroom. This section should feel honest, not staged.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">22 — 36s · THE REALIZATION</div>
+        <div class="vb-title">Voiceover with the camera resting</div>
+        <div class="vb-body">The visuals slow. Hand placing products into a small box (the abandoned routine). Empty bathroom counter. A new realization isn't dramatic visually, it's calm.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">36 — 54s · THE NEW ROUTINE</div>
+        <div class="vb-title">The Moonbow products arrive</div>
+        <div class="vb-body">Unboxing. The three products. First application. Show them being used naturally, not as a tutorial.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">54 — 72s · THE DAYS PROGRESS</div>
+        <div class="vb-title">Day-counter overlays</div>
+        <div class="vb-body">Day 5, Day 10, Day 15 visible as overlays. Daily phone-style selfies, real, slightly grainy. The progression shouldn't be dramatic per shot. It should be cumulative. Each day a tiny bit better.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">72 — 88s · THE PAYOFF</div>
+        <div class="vb-title">Day 25 and Day 30</div>
+        <div class="vb-body">Day 25 wedding moment. Day 30 photo side-by-side with the day-one photo. Text overlay: "Day 1 / Day 30." Hold on the side-by-side longer than feels comfortable.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">88 — 100s · THE HONEST CTA</div>
+        <div class="vb-title">Speaker on camera, no claim</div>
+        <div class="vb-body">Speaker direct to camera. "I don't know if this will work for you" should be delivered as a real disclaimer, not a fake one. The honesty is the script's close.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">100 — 110s · CLOSE</div>
+        <div class="vb-title">Product hero</div>
+        <div class="vb-body">Complete Calm Trio. Final CTA.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Use real day-by-day footage if you have a customer who's done this</li>
+            <li>If using AI UGC, generate progressive skin states that match the day labels</li>
+            <li>Keep day-counter overlays small and unobtrusive, not loud graphics</li>
+            <li>Let the speaker deliver "I don't know if this will work for you" as a real line</li>
+            <li>Use phone-grade footage quality. Polish here breaks the documentary feel</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Fabricate progress photos. If the days don't show real change, the variant fails</li>
+            <li>Use a polished studio voiceover. Reflective home-recorded feel is the register</li>
+            <li>Speed through the day progression. The slow accumulation IS the proof</li>
+            <li>Add dramatic music swells. Documentary tone needs restraint</li>
+            <li>Mix in stock footage for the journey. Authenticity is everything</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>The 30-day journey itself.</strong> Either find a real customer who documented their experience (best), commission a 30-day documented trial now (slow), or use AI to generate day-by-day progression footage (risk of looking fake). Pick before producing because this variant is unbuildable without daily footage.</li>
+        <li><strong>"Day five was the first morning I washed my face and it didn't burn."</strong> Specific personal claim. Verify with the customer if real, or accept it as composite if AI UGC. Don't use specific day claims without footage backing them.</li>
+        <li><strong>The "wedding without foundation" moment.</strong> If real, get permission. If staged, make it generic enough to be a "social event" rather than a specific identifiable scenario.</li>
+        <li><strong>FTC disclosure.</strong> If the speaker is a paid creator or customer, disclose. If AI-generated, disclose. The honesty of this variant depends on transparent footing.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-f" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT G ====== -->
+<section class="variant" id="variant-g">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">G</div>
+      <div>
+        <h2 class="variant-title">Myth-Busting</h2>
+        <div class="variant-meta">
+          <span class="tag">~95 seconds</span>
+          <span class="tag tag-yellow">Fast-paced</span>
+          <span class="tag">Three rounds</span>
+        </div>
+        <p class="variant-tagline">Three things you've been told about sensitive skin that aren't true. Fast, structured, satisfying. The shortest of the ten.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Knowledgeable, fast-paced</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">On-camera or VO with text overlays</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling deceived → newly informed</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Argued reframing</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 6s</div><div class="script-text">Three things you've been told about sensitive skin that aren't actually true. The third one's gonna explain why nothing's been working for you.</div></div>
+        <div class="script-line"><div class="timestamp">6 — 22s</div><div class="script-text">Myth one. You were born with sensitive skin. False. Most reactive skin is acquired, not inherited. It develops from a damaged barrier, usually from years of over-cleansing, over-exfoliating, or stress. Which means it can also un-develop. Reactive skin is reversible.</div></div>
+        <div class="script-line"><div class="timestamp">22 — 38s</div><div class="script-text">Myth two. You need to use the gentlest possible products. Half true. Gentle is correct but not sufficient. Your skin doesn't just need to be left alone. It needs to be actively rebuilt. Most "sensitive skin" products are just gentle. They don't repair anything. They just don't hurt.</div></div>
+        <div class="script-line"><div class="timestamp">38 — 58s</div><div class="script-text">Myth three. The answer is somewhere on the dermatology shelf. This is the big one. Mainstream Western skincare is excellent at attacking specific surface issues. Hyperpigmentation, mild acne, fine lines. It's not very good at reactive skin. Because reactive skin is an inflammation problem, not a surface problem, and most actives make inflammation worse. You can spend a thousand dollars in that aisle and never find the right thing because the right thing isn't really there.</div></div>
+        <div class="script-line"><div class="timestamp">58 — 76s</div><div class="script-text">The actual answer is a Chinese flower called wild chrysanthemum. It's been used in TCM for two thousand years specifically for inflamed skin. A brand called Moonbow built three products around it, paired with the barrier rebuilders mainstream skincare gets right. Cleanser, serum, moisturizer.</div></div>
+        <div class="script-line"><div class="timestamp">76 — 88s</div><div class="script-text">Two weeks in your skin stops reacting. A month in the redness you've had for years just isn't there anymore. Not because you found the right gentle product. Because you finally treated the right problem.</div></div>
+        <div class="script-line"><div class="timestamp">88 — 95s</div><div class="script-text">It's called the Complete Calm Trio. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 6s · HOOK</div>
+        <div class="vb-title">Promise of structure</div>
+        <div class="vb-body">Text overlay: "3 Myths." Numbered. The viewer knows what they're getting. Tight on speaker if on-camera. If VO, use clean number graphics.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">6 — 22s · MYTH 1</div>
+        <div class="vb-title">Big strike-through</div>
+        <div class="vb-body">Text overlay: "MYTH 1: You were born with it." Animated strike-through when "False" is spoken. Then on-screen text: "Acquired, not inherited."</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">22 — 38s · MYTH 2</div>
+        <div class="vb-title">Half-true treatment</div>
+        <div class="vb-body">Text overlay: "MYTH 2: Use the gentlest products." Animated strike-through on half of the sentence when "half true" is spoken. Show "gentle" products lined up as not-quite-the-answer.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">38 — 58s · MYTH 3</div>
+        <div class="vb-title">The big reveal</div>
+        <div class="vb-body">Text overlay: "MYTH 3: The answer is on the dermatology shelf." Slow pan of an actual dermatology shelf, then transition to a Chinese pharmacy shelf at the section's end. This is the script's emotional peak. The visual contrast pays off the entire structure.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">58 — 76s · THE ANSWER</div>
+        <div class="vb-title">Moonbow as the resolution</div>
+        <div class="vb-body">Chrysanthemum macro, then product shots. Clean and direct. The structure has set this up as inevitable.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">76 — 88s · THE RESULT</div>
+        <div class="vb-title">Before-and-afters</div>
+        <div class="vb-body">Real customer photos. Hold each shot.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">88 — 95s · CLOSE</div>
+        <div class="vb-title">Product hero, fast close</div>
+        <div class="vb-body">Three Moonbow bottles. CTA on screen.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Use bold "MYTH 1, 2, 3" text overlays as structural anchors</li>
+            <li>Cut faster than the other variants. This script is built for pace</li>
+            <li>Use the strike-through animation effect on each myth</li>
+            <li>Make the dermatology-vs-Chinese-pharmacy shelf transition the visual peak</li>
+            <li>Keep the close fast. The variant ends with momentum</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Slow down the pace for the TCM section like in A or D. This script wants speed throughout</li>
+            <li>Make any of the three myths longer than the other two. Equal weight matters structurally</li>
+            <li>Use atmospheric music. This script wants something punchy and propulsive</li>
+            <li>Skip the strike-through animation. The myth-busting trope needs visual confirmation</li>
+            <li>Mention specific brand names in the dermatology callout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>Myth 1 claim.</strong> "Most reactive skin is acquired, not inherited" is defensible based on barrier-damage research. Be ready to back it up.</li>
+        <li><strong>Myth 3 claim.</strong> "Mainstream Western skincare isn't very good at reactive skin." Mild industry critique. Defensible because it's a category claim. Backup: "Most mainstream skincare wasn't designed for reactive skin specifically."</li>
+        <li><strong>The "thousand dollars in that aisle" line.</strong> Same dollar-amount considerations as Variants C and E. Plausible composite.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-g" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT H ====== -->
+<section class="variant" id="variant-h">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">H</div>
+      <div>
+        <h2 class="variant-title">Dermatology Gap</h2>
+        <div class="variant-meta">
+          <span class="tag">~108 seconds</span>
+          <span class="tag tag-yellow">Patient advocate</span>
+          <span class="tag tag-rust">Highest review risk</span>
+        </div>
+        <p class="variant-tagline">Dermatologists are brilliant at some things. Reactive skin isn't where they win. The variant that respects the profession while naming the gap.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Respectful advocate</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">On-camera preferred</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Validation of being unfixed</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Reframed medical context</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 7s</div><div class="script-text">Dermatologists are brilliant at a lot of things. Reactive skin is not one of them. And this isn't their fault.</div></div>
+        <div class="script-line"><div class="timestamp">7 — 22s</div><div class="script-text">If you walk into a derm office with severe acne, they can prescribe you something powerful. If you have eczema, melasma, rosacea triggers they can identify. Suspicious moles. They're trained to spot serious disease. They're good at it. They save lives.</div></div>
+        <div class="script-line"><div class="timestamp">22 — 38s</div><div class="script-text">But if you walk in with reactive skin that flares for no reason. Redness that won't quit. Sensitivity that shifts week to week. The toolkit shrinks fast. Topical steroids that thin your skin over time. Stronger actives that make it worse. Maybe a prescription for moisturizer. Or the advice to "just stop using everything."</div></div>
+        <div class="script-line"><div class="timestamp">38 — 50s</div><div class="script-text">It's not malpractice. It's a category that Western dermatology never really developed for. Reactive skin is inflammation plus a damaged barrier, and the standard prescription pad doesn't have a great answer for that combination.</div></div>
+        <div class="script-line"><div class="timestamp">50 — 70s</div><div class="script-text">Here's where it gets interesting. Chinese medicine has been treating exactly this combination for two thousand years. They have an herb specifically for it. Wild chrysanthemum. It calms inflammation at the cellular level and supports barrier function. In old China this was the prescription for what they called skin heat. It's the same problem with a different name.</div></div>
+        <div class="script-line"><div class="timestamp">70 — 88s</div><div class="script-text">A brand called Moonbow built three products that pair wild chrysanthemum with the barrier rebuilders Western dermatology does get right. Niacinamide, ceramide supporters. The Eastern ingredient does the part Western medicine is weak at. The Western ingredients do the part it's strong at. Cleanser, serum, moisturizer. That's the whole routine.</div></div>
+        <div class="script-line"><div class="timestamp">88 — 100s</div><div class="script-text">Two weeks in, your skin stops reacting. A month in, the redness you've been carrying around for years just isn't there anymore. Not because your dermatologist failed you. Because you finally got the part of the answer they couldn't give you.</div></div>
+        <div class="script-line"><div class="timestamp">100 — 108s</div><div class="script-text">It's called the Complete Calm Trio. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 7s · HOOK</div>
+        <div class="vb-title">Respectful framing</div>
+        <div class="vb-body">Tight on speaker. The hook is respectful, not accusatory. Lighting should be warm and clean, the opposite of Variant B's conspiratorial darkness.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">7 — 22s · WHAT DERMS DO WELL</div>
+        <div class="vb-title">Honor the profession</div>
+        <div class="vb-body">B-roll of clinical practice. A doctor examining a patient. A prescription being written. Lab work. The visuals should signal "real medicine, real expertise." This section establishes credibility for the speaker's later critique.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">22 — 38s · THE GAP</div>
+        <div class="vb-title">Different B-roll, same setting</div>
+        <div class="vb-body">Same clinical setting, but the visual becomes a frustrated patient leaving without an answer. A prescription that doesn't quite fit. The gap is shown, not just told.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">38 — 50s · WHY THE GAP EXISTS</div>
+        <div class="vb-title">Educational, not blaming</div>
+        <div class="vb-body">A simple diagram or graphic showing "inflammation + damaged barrier." Visual structure that explains, not accuses.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">50 — 70s · THE OTHER TRADITION</div>
+        <div class="vb-title">TCM clinical authority</div>
+        <div class="vb-body">Cut to Chinese medicine setting. Herbs being prepared, a clean modern TCM clinic if available, dried chrysanthemum in apothecary jars. Modern, not mystical. The visual register should equal the Western medicine register, signaling parity.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">70 — 88s · THE SYNTHESIS</div>
+        <div class="vb-title">East meets West, literally</div>
+        <div class="vb-body">Side-by-side product shots. The three Moonbow items with ingredient overlays. The Eastern ingredients on one side, Western on the other, then merging visually.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">88 — 100s · THE RESULT</div>
+        <div class="vb-title">Before-and-after</div>
+        <div class="vb-body">Real customer photos. Same approach as other variants.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">100 — 108s · CLOSE</div>
+        <div class="vb-title">Calm, confident close</div>
+        <div class="vb-body">Product hero. CTA. The variant ends in confidence, not accusation.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Establish dermatology's real strengths in section two. Earn the right to name the gap</li>
+            <li>Use clean, warm clinical visuals, not cold or sterile</li>
+            <li>Show the TCM tradition with equal visual respect to the Western tradition</li>
+            <li>Close with "not because your dermatologist failed you." This line is the variant's safety valve</li>
+            <li>Use a speaker who can deliver respect and critique in the same breath</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Frame dermatologists as villains. The script's whole credibility depends on respecting them</li>
+            <li>Use grim or sterile clinical visuals. This isn't a horror story about medicine</li>
+            <li>Speed through "what derms do well." It's the trust-builder for everything that follows</li>
+            <li>Cast a speaker who sounds anti-medicine or anti-science</li>
+            <li>Use dramatic music. This variant wants restrained, almost documentary scoring</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>Highest Meta review risk of the ten variants.</strong> Critiquing medical professionals, even respectfully, can trigger reviewer flags. Backup framing if rejected: "What dermatology focuses on, and what gets less attention."</li>
+        <li><strong>"Topical steroids that thin your skin over time."</strong> Medically accurate but specific. Defensible. Backup if flagged: "Treatments with side effects you didn't want."</li>
+        <li><strong>"Western dermatology never really developed for it."</strong> Defensible as a historical observation, not a medical claim. Backup: "Mainstream skincare wasn't designed for this combination."</li>
+        <li><strong>The TCM clinic visuals.</strong> If you can't show a modern, clean, professional TCM setting, this variant's parity argument visually falls apart. Source carefully.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-h" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT I ====== -->
+<section class="variant" id="variant-i">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">I</div>
+      <div>
+        <h2 class="variant-title">Ingredient Deep-Dive</h2>
+        <div class="variant-meta">
+          <span class="tag">~112 seconds</span>
+          <span class="tag tag-yellow">Science-curious</span>
+          <span class="tag">Methodical</span>
+        </div>
+        <p class="variant-tagline">A single ingredient, treated seriously. The flower, the cellular mechanism, the modern studies. For viewers who want to know exactly why before they trust.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Methodical science-curious</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">VO with diagram graphics</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling intellectually satisfied</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Mechanism explanation</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 8s</div><div class="script-text">There's a flower being studied right now that does something almost no skincare ingredient does. It works on the cause of reactive skin, not the symptom.</div></div>
+        <div class="script-line"><div class="timestamp">8 — 22s</div><div class="script-text">The flower is wild chrysanthemum. Chrysanthemum indicum if you want the Latin. It's been used in Chinese medicine for two thousand years for a category they called skin heat. Translated into modern terms, that's inflammation.</div></div>
+        <div class="script-line"><div class="timestamp">22 — 40s</div><div class="script-text">Reactive skin is, at the cellular level, an inflammation problem. Your skin barrier is damaged. Things slip through that shouldn't. Your immune system overreacts. The result is the redness, the flushing, the breakouts, the burning. Almost every reactive skin issue traces back to this one cellular cycle.</div></div>
+        <div class="script-line"><div class="timestamp">40 — 58s</div><div class="script-text">Most skincare ingredients work on the surface. They exfoliate. They moisturize. They temporarily soothe. They don't interrupt the underlying inflammation cycle. Chrysanthemum does. There's published research showing it reduces pro-inflammatory markers in skin cells. The compounds responsible are flavonoids and sesquiterpenoids if you want to look them up.</div></div>
+        <div class="script-line"><div class="timestamp">58 — 76s</div><div class="script-text">In other words, the Chinese medicine tradition was empirically right two thousand years before anyone could explain why. They watched it work on inflamed skin for centuries. The science is just catching up.</div></div>
+        <div class="script-line"><div class="timestamp">76 — 92s</div><div class="script-text">A brand called Moonbow built their entire line around this ingredient. Wild chrysanthemum is the hero. Niacinamide and ceramide builders support the barrier underneath. Three products. Cleanser, serum, moisturizer. That's the routine.</div></div>
+        <div class="script-line"><div class="timestamp">92 — 105s</div><div class="script-text">Two weeks in, your skin stops reacting. A month in, the redness you've had for years just isn't there anymore. Because for the first time, you addressed the cellular cause instead of the surface complaint.</div></div>
+        <div class="script-line"><div class="timestamp">105 — 112s</div><div class="script-text">It's called the Complete Calm Trio. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 8s · HOOK</div>
+        <div class="vb-title">Single flower, scientific framing</div>
+        <div class="vb-body">Open on a single wild chrysanthemum, macro, scientific feel rather than aesthetic feel. Text overlay introducing the Latin name. The viewer should sense immediately this is going to be technical.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">8 — 22s · THE FLOWER, NAMED</div>
+        <div class="vb-title">Botanical illustration register</div>
+        <div class="vb-body">Botanical drawings, scientific labels, dried specimens. The aesthetic is closer to a science textbook than a beauty brand.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">22 — 40s · THE CELLULAR PROBLEM</div>
+        <div class="vb-title">Animated cell-level visual</div>
+        <div class="vb-body">If budget allows, animate the inflammation cycle at the cellular level. Show the barrier with gaps, immune response firing. If not, use clean diagram-style graphics with labeled arrows.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">40 — 58s · WHAT CHRYSANTHEMUM DOES</div>
+        <div class="vb-title">Mechanism shown visually</div>
+        <div class="vb-body">Continue the cellular animation, this time with chrysanthemum compounds entering and quieting the inflammation. Text overlays of "flavonoids" and "sesquiterpenoids" with brief definitions on screen.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">58 — 76s · TRADITION MET SCIENCE</div>
+        <div class="vb-title">Split-screen: old and new</div>
+        <div class="vb-body">Split-screen of ancient Chinese medical texts on one side and modern scientific journals on the other. Then they converge. The visual argues the same point the script makes.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">76 — 92s · THE PRODUCTS</div>
+        <div class="vb-title">Product as conclusion</div>
+        <div class="vb-body">Clean product reveal. The three Moonbow items with ingredient labels visible.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">92 — 105s · THE RESULT</div>
+        <div class="vb-title">Real customer proof</div>
+        <div class="vb-body">Before-and-afters. Same approach as other variants.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">105 — 112s · CLOSE</div>
+        <div class="vb-title">Product hero</div>
+        <div class="vb-body">Three bottles. CTA on screen.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Lean fully into the scientific aesthetic. Botanical drawings, journal-style graphics, Latin names on screen</li>
+            <li>Animate the cellular mechanism if budget allows. It's the variant's payoff</li>
+            <li>Use clean, almost-academic typography for text overlays</li>
+            <li>Hold each scientific claim long enough to be read and digested</li>
+            <li>Cast a speaker who sounds genuinely interested in the science</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Make claims you can't back up with at least observational research</li>
+            <li>Use beauty-brand aesthetics. This variant lives in the science-content register</li>
+            <li>Speed through the cellular section. Density is the point</li>
+            <li>Use dramatic music. Slight ambient instrumental at most</li>
+            <li>Overpromise. "Reduces inflammatory markers" is safer than "cures inflammation"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>"Published research showing it reduces pro-inflammatory markers."</strong> This is true broadly. Lock down the specific studies you can cite before launching. If Meta flags, you'll need them. Generally search PubMed for "Chrysanthemum indicum anti-inflammatory" to find legitimate research.</li>
+        <li><strong>"Flavonoids and sesquiterpenoids."</strong> Both compound classes are real and present in chrysanthemum. Defensible.</li>
+        <li><strong>"The science is just catching up."</strong> Phrase carefully. "Modern science is documenting why" is safer than "science just discovered" claims.</li>
+        <li><strong>Cellular animation.</strong> Most production-cost-sensitive piece. If you can't produce real animation, simple diagram-style graphics work, but the variant loses some of its scientific authority.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-i" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- ====== VARIANT J ====== -->
+<section class="variant" id="variant-j">
+  <div class="variant-inner">
+    <div class="variant-header">
+      <div class="variant-letter">J</div>
+      <div>
+        <h2 class="variant-title">Lifestyle Pairing</h2>
+        <div class="variant-meta">
+          <span class="tag">~105 seconds</span>
+          <span class="tag tag-yellow">Holistic</span>
+          <span class="tag">Whole-body framing</span>
+        </div>
+        <p class="variant-tagline">Reactive skin starts in the body, not on the face. The variant that connects skin to sleep, stress, and the whole nervous system. The brand's TCM identity at its most natural.</p>
+      </div>
+    </div>
+
+    <div class="variant-info">
+      <div class="info-cell"><div class="label">Voice</div><div class="value">Holistic, gentle, calm</div></div>
+      <div class="info-cell"><div class="label">Format</div><div class="value">VO or on-camera</div></div>
+      <div class="info-cell"><div class="label">Emotional lever</div><div class="value">Feeling understood as a whole person</div></div>
+      <div class="info-cell"><div class="label">Proof type</div><div class="value">Holistic framing</div></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Script</div>
+      <div class="script">
+        <div class="script-line"><div class="timestamp">0 — 7s</div><div class="script-text">Your skin reacts because your body is overwhelmed. Skincare alone was never going to fix it. That doesn't mean skincare doesn't matter. It means the right skincare understands what it's actually working with.</div></div>
+        <div class="script-line"><div class="timestamp">7 — 22s</div><div class="script-text">Reactive skin almost always shows up in people whose bodies are dealing with something. Chronic stress. Poor sleep. A nervous system stuck in fight or flight. A diet that's quietly inflammatory. The skin is the surface where the rest of the body's overload becomes visible.</div></div>
+        <div class="script-line"><div class="timestamp">22 — 38s</div><div class="script-text">Western skincare treats the skin in isolation. As if it's a separate organ that exists by itself. So it gives you stronger products. Better serums. Newer actives. None of it acknowledges the body the skin is attached to.</div></div>
+        <div class="script-line"><div class="timestamp">38 — 56s</div><div class="script-text">Chinese medicine has always treated skin as part of the whole body. In that tradition, the skin is where internal heat and inflammation show up. Calming the surface matters, but so does choosing ingredients that work with the body's actual inflammation response, not against it.</div></div>
+        <div class="script-line"><div class="timestamp">56 — 74s</div><div class="script-text">A brand called Moonbow built three products around this thinking. Their hero ingredient is wild chrysanthemum, a Chinese herb that calms inflammation at the cellular level the way it has for two thousand years. Paired with niacinamide and barrier rebuilders. Cleanser, serum, moisturizer. Skincare that knows the skin is connected to something bigger.</div></div>
+        <div class="script-line"><div class="timestamp">74 — 90s</div><div class="script-text">Two weeks in, your skin stops reacting. A month in, the redness you've been carrying isn't there anymore. Not because you found a miracle product, but because for the first time, what you put on your face matched what your body actually needed.</div></div>
+        <div class="script-line"><div class="timestamp">90 — 105s</div><div class="script-text">It's called the Complete Calm Trio. Tap below to see it.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Visual Direction</div>
+
+      <div class="visual-block">
+        <div class="vb-time">0 — 7s · HOOK</div>
+        <div class="vb-title">Open with a body, not a face</div>
+        <div class="vb-body">Unusual choice for skincare ads. Show a woman in soft morning light, eyes closed, calm. Or a hand at the chest, a slow breath. The visual signals immediately this isn't about the face alone.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">7 — 22s · THE BODY UNDERNEATH</div>
+        <div class="vb-title">Lifestyle moments</div>
+        <div class="vb-body">Show signs of overload, gently. A laptop closing at midnight. Coffee cups stacking up. A phone with too many notifications. A bed not slept in. None dramatic, all relatable. Then transition to a face mirror moment where the reactive skin shows.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">22 — 38s · WESTERN APPROACH</div>
+        <div class="vb-title">Products in isolation</div>
+        <div class="vb-body">Bathroom counter, lots of products, focused tightly on just the face area. No body, no person, just product after product. The visual frames "skincare in isolation" through framing itself.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">38 — 56s · CHINESE MEDICINE APPROACH</div>
+        <div class="vb-title">Pull back to the whole person</div>
+        <div class="vb-body">Wide shots that include the face but also the body, the breath, the surroundings. A TCM-style still life: herbs, tea, a notebook, a candle. The visual register itself is the argument.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">56 — 74s · THE PRODUCTS</div>
+        <div class="vb-title">Products in the context of a ritual</div>
+        <div class="vb-body">Three Moonbow products shown in a calm morning setting. Hands using them slowly. The ritual is visible, not just the product.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">74 — 90s · THE RESULT</div>
+        <div class="vb-title">Whole-person before-and-after</div>
+        <div class="vb-body">Same before-and-afters as other variants but framed wider. Include shoulders, breath, posture. The face is calmer because the whole person is calmer.</div>
+      </div>
+
+      <div class="visual-block">
+        <div class="vb-time">90 — 105s · CLOSE</div>
+        <div class="vb-title">Quiet product hero</div>
+        <div class="vb-body">Three bottles. Soft natural light. CTA understated.</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-label">Do · Don't</div>
+      <div class="do-dont">
+        <div class="do-dont-col do">
+          <h5>Do</h5>
+          <ul>
+            <li>Frame the body, not just the face, throughout the video</li>
+            <li>Use soft natural lighting throughout</li>
+            <li>Show the brand's actual ritual aesthetic. This is the variant closest to their existing visual identity</li>
+            <li>Keep music ambient and warm</li>
+            <li>Let pauses breathe. The variant's whole register is calmer than the others</li>
+          </ul>
+        </div>
+        <div class="do-dont-col dont">
+          <h5>Don't</h5>
+          <ul>
+            <li>Make claims about specific wellness practices fixing skin. Stay descriptive, not prescriptive</li>
+            <li>Drift into wellness-industry tropes. The script stays grounded in skin biology</li>
+            <li>Speed up the pacing. This variant's calm IS its differentiator</li>
+            <li>Stay tight on the face the whole video. Pull out, include the body</li>
+            <li>Use dramatic before-and-afters that focus only on visible skin change. Show the calm body too</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="verify">
+      <h5>Verify before producing</h5>
+      <ul>
+        <li><strong>The script doesn't recommend wellness practices.</strong> It describes the connection between body state and skin reactivity but doesn't say "fix your sleep and your skin will clear." Keep it descriptive. If revised to be prescriptive, you're making wellness claims that aren't supported.</li>
+        <li><strong>"Chronic stress, poor sleep, nervous system stuck in fight or flight."</strong> Defensible as broad framing. Backup if flagged: "What's happening in your body shows up on your skin."</li>
+        <li><strong>Brand alignment.</strong> This is the variant closest to Moonbow's existing brand voice. Worth showing this script to the founders first to make sure it represents their TCM positioning accurately.</li>
+      </ul>
+    </div>
+
+    <a href="#variant-j" class="back-top">← Top of section</a>
+  </div>
+</section>
+
+<!-- FINAL CONSOLIDATED PRODUCTION NOTES -->
+<section class="variant" style="background: var(--cream-deep);">
+  <div class="variant-inner">
+    <div class="section-label">Across all ten</div>
+    <h2 class="section-title" style="margin-bottom: 2rem;">What to know before any of these get shot.</h2>
+
+    <div class="notes-panel">
+      <h5>Universal production rules</h5>
+      <ul>
+        <li><strong>9:16 vertical, always.</strong> Frame for vertical at capture. Don't shoot 16:9 and crop in post.</li>
+        <li><strong>Captions burned in, every variant.</strong> ~60% of Meta Feed plays start muted. Clean sans-serif, bottom-third, white with subtle shadow.</li>
+        <li><strong>First second, voice only.</strong> No logo intro, no music sting, no "hey." If the speaker hesitated on take one, don't use it.</li>
+        <li><strong>No price mentioned in any video.</strong> All ten end with a soft CTA. Price, free shipping, and guarantee live on the landing page.</li>
+        <li><strong>Modern China pharmacy footage is the highest-leverage visual asset.</strong> Six of the ten variants reference it. Source once, reuse across all.</li>
+        <li><strong>Real customer before-and-afters beat stock or staged.</strong> Maddie, Mariah, Angelica from the Moonbow product page.</li>
+      </ul>
+    </div>
+
+    <div class="notes-panel" style="margin-top: 1rem;">
+      <h5>Cost-tiered launch order</h5>
+      <ul>
+        <li><strong>Tier 1 (launch first, cheapest):</strong> Variant C (selfie UGC), Variant G (myth-busting with graphics)</li>
+        <li><strong>Tier 2 (mid-cost):</strong> Variant A (knowledgeable creator), Variant B (industry insider), Variant E (receipt math), Variant H (advocate)</li>
+        <li><strong>Tier 3 (highest production craft):</strong> Variant D (atmospheric narration), Variant F (30-day journey), Variant I (animated science), Variant J (holistic ritual)</li>
+      </ul>
+    </div>
+
+    <div class="notes-panel" style="margin-top: 1rem;">
+      <h5>Test strategy reminder</h5>
+      <ul>
+        <li><strong>Don't run all ten at once.</strong> Run 2 to 3 simultaneously. Production a library of ten gives you creative ammo for months.</li>
+        <li><strong>Judge by composite, not ROAS alone.</strong> Hook Rate, Hold Rate, CTR, then CPA. With sub-$1k budgets, ROAS won't reach statistical confidence.</li>
+        <li><strong>Each variant tests a different emotional lever.</strong> The winner tells you not just which hook works, but which kind of proof your audience responds to.</li>
+        <li><strong>Phase 1: Tier 1 + one Tier 2 (3 variants).</strong> Phase 2: scale winner, replace losers with new Tier 2/3 variants.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-title">Calm the inflammation. The rest follows.</div>
+    <div class="footer-meta">Moonbow VSL Handbook · 10 scripts · For internal production use</div>
+  </div>
+</footer>
+
+</body>
+</html>
